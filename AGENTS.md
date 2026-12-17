@@ -13,7 +13,7 @@ This document serves as the context router (Layer 2 when nested inside `tupynamb
 - [commercial/elo-organico](./commercial/elo-organico/README.md): Commercial organic product sharing and community management platform (Turborepo Monorepo).
 - [internal/tessel](./internal/tessel/README.md): Proprietary enterprise core platform and internal software asset (Turborepo Monorepo).
 - [oss/](./oss/): Directory for open-source community repositories and SDKs.
-- [clients/](./clients/): Directory for corporate B2B client project deliveries under `tupynambalucas-dev`.
+- `clients/`: Directory for corporate B2B client project deliveries under `tupynambalucas-dev`.
 
 ## Governance Standards
 
@@ -72,5 +72,5 @@ Architectural blueprints, technical plans, and master plans follow strict enterp
 Agents operating at the `ecosystem` meta-repository layer MUST autonomously engage the domain skills:
 
 - **Atelier Plugin (`@tupynambalucas-dev/plugin-atelier`)**: `router-architect`, `skill-architect`, `rule-architect`, `hook-architect`, `plugin-architect`, `plan-architect`.
-- **GitHub Domain Plugins (`@tupynambalucas-dev/plugin-github-*`)**: `github-repo-architect`, `readme-architect`, `readme-auditor`, `monorepo-architect`, `community-health-architect`, `license-architect`, `github-standards-architect`, `mani-operator`, `github-flow-operator`, `github-actions-operator`, `github-releases-operator`.
+- **GitHub Domain Plugins (`@tupynambalucas-dev/plugin-github-*`)**: `github-repo-architect`, `readme-architect`, `readme-auditor`, `pnpm-workspace-architect`, `community-health-architect`, `license-architect`, `github-repo-architect`, `mani-operator`, `github-flow-operator`, `ci-workflow-architect`, `ci-run-debugger`, `release-please-operator`, `changelog-cliff-operator`.
 - **Secrets Plugin (`@tupynambalucas-dev/plugin-secrets`)**: `infisical-vault-operator`, `secret-rotation-operator`.
