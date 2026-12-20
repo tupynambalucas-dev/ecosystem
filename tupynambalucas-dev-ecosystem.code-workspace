@@ -17,8 +17,8 @@
       "path": "internal/tessel"
     },
     {
-      "name": "kaa-tupijara (B2B Client Monorepo)",
-      "path": "clients/kaa-tupijara"
+      "name": "tupijara (B2B Client Monorepo)",
+      "path": "clients/tupijara"
     }
   ],
   "settings": {
