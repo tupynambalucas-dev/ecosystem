@@ -15,6 +15,10 @@
     {
       "name": "tessel (Proprietary Enterprise Monorepo)",
       "path": "internal/tessel"
+    },
+    {
+      "name": "kaa-tupijara (B2B Client Monorepo)",
+      "path": "clients/kaa-tupijara"
     }
   ],
   "settings": {
@@ -32,6 +36,7 @@
     "files.exclude": {
       "commercial": true,
       "internal": true,
+      "clients": true,
       "**/.git": true
     },
     "files.watcherExclude": {
