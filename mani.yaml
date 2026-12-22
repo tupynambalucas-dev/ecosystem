@@ -99,6 +99,18 @@ projects:
       - tessel
       - monorepo
 
+  # --- B2B CLIENT PLATFORMS ---
+  tupijara:
+    path: clients/tupijara
+    url: git@github.com:tupynambalucas-dev/tupijara.git
+    desc: Private B2B client Bounded Context monorepo for Tupijara sites (sites/kaa) and shared primitives.
+    tags:
+      - ecosystem
+      - clients
+      - private
+      - tupijara
+      - monorepo
+
 tasks:
   status:
     desc: Check Git status across all ecosystem projects
