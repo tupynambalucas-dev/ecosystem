@@ -58,8 +58,8 @@ flowchart TD
 | [`omnichannel`](./commercial/omnichannel/README.md) | `commercial/omnichannel` | `main` | [`README.md`](./commercial/omnichannel/README.md) | [`AGENTS.md`](./commercial/omnichannel/AGENTS.md) | Commercial multi-tenant omnichannel messaging gateway and FSM workflow engine for WhatsApp and Instagram. |
 | [`elo-organico`](./commercial/elo-organico/README.md) | `commercial/elo-organico` | `main` | [`README.md`](./commercial/elo-organico/README.md) | [`AGENTS.md`](./commercial/elo-organico/AGENTS.md) | Commercial organic product sharing and community management platform (Turborepo Monorepo). |
 | [`tessel`](./internal/tessel/README.md) | `internal/tessel` | `main` | [`README.md`](./internal/tessel/README.md) | [`AGENTS.md`](./internal/tessel/AGENTS.md) | Proprietary hybrid spatial social ecosystem, WebGPU/Three.js 3D simulation engine, and distributed API core. |
+| [`tupijara`](./clients/tupijara/README.md) | `clients/tupijara` | `main` | [`README.md`](./clients/tupijara/README.md) | [`AGENTS.md`](./clients/tupijara/AGENTS.md) | Private B2B client Bounded Context monorepo for Tupijara sites (`sites/kaa`) and shared primitives. |
 | `oss/*` | `oss/` | `main` | *(per project)* | *(per project)* | Open-source developer tools, public SDKs, and community extensions. |
-| `clients/*` | `clients/` | `main` | *(per project)* | *(per project)* | Corporate B2B client solutions delivered under `tupynambalucas-dev`. |
 
 ### Multi-Root IDE Workspace
 
@@ -72,7 +72,7 @@ Open [`tupynambalucas-dev-ecosystem.code-workspace`](./tupynambalucas-dev-ecosys
 1. **Secret Resolution via Infisical & `.env` Templates**:
    Each managed product monorepo defines its own project-scoped Infisical environment and `.env.example` template. Secrets are injected at runtime via `infisical run --projectId <PROJECT_ID> --env dev -- <command>` or local/ancestor `.env` files excluded from Git.
 2. **AI Agent Mesh Consumption (`agent-mesh`)**:
-   At the `ecosystem` meta-repository level, [`.agents/plugins.json`](./.agents/plugins.json) imports the 11 domain plugins and 9 sovereign MCP servers directly via relative path `../agent-mesh/plugins/packages` (when nested inside `org/`) with fallback to `node_modules/@tupynambalucas-dev/agent-mesh/plugins/packages`. Child product monorepos (`commercial/*`, `internal/*`) resolve plugins via `../../../agent-mesh/plugins/packages` or `node_modules/@tupynambalucas-dev/agent-mesh/plugins/packages` (`catalogs.plugins-stack`: `'github:tupynambalucas-dev/agent-mesh'`).
+   At the `ecosystem` meta-repository level, [`.agents/plugins.json`](./.agents/plugins.json) imports the organizational domain plugins and sovereign MCP servers directly via relative path `../agent-mesh/plugins/packages` (when nested inside `org/`) with fallback to `node_modules/@tupynambalucas-dev/agent-mesh/plugins/packages`. Child product monorepos (`commercial/*`, `internal/*`, `clients/*`) resolve plugins via `../../../agent-mesh/plugins/packages` or `node_modules/@tupynambalucas-dev/agent-mesh/plugins/packages` (`catalogs.plugins-stack`: `'github:tupynambalucas-dev/agent-mesh'`).
 3. **Mani Ignore & Search Indexing Invariant**:
    [`mani.yaml`](./mani.yaml) enforces `sync_gitignore: false` and `ignore_non_existing: true`. Managed repository directories (`commercial/`, `internal/`, `oss/`, `clients/`) are ignored in [`.gitignore`](./.gitignore) while explicitly un-ignored in [`.ignore`](./.ignore) and [`.rgignore`](./.rgignore) so `@` file mentions and workspace search index all portfolio code seamlessly.
 
