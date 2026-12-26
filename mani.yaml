@@ -132,10 +132,10 @@ tasks:
     cmd: git fetch origin --prune
 
   pull:
-    desc: Pull latest main branch updates across all projects
+    desc: Pull latest main branch updates safely (fast-forward only) across all projects
     target: all
     spec: parallel-stream
-    cmd: git pull origin main
+    cmd: git pull --ff-only origin main
 
   branch:
     desc: Display current active branch for all projects
