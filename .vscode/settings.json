@@ -3,11 +3,16 @@
   "search.useGlobalIgnoreFiles": false,
   "search.useParentIgnoreFiles": false,
   "search.exclude": {
+    "**/.github": false,
+    "**/.github-private": false,
     "**/node_modules": true,
     "**/.pnpm-store": true,
     "**/.git": true,
     "**/dist": true,
-    "**/.turbo": true
+    "**/.turbo": true,
+    "**/.next": true,
+    "**/.wrangler": true,
+    "**/.docusaurus": true
   },
   "files.exclude": {
     "**/.git": true
@@ -17,6 +22,10 @@
     "**/.git/subtree-cache/**": true,
     "**/node_modules/**": true,
     "**/.pnpm-store/**": true,
-    "**/dist/**": true
+    "**/dist/**": true,
+    "**/.turbo/**": true,
+    "**/.next/**": true,
+    "**/.wrangler/**": true,
+    "**/.docusaurus/**": true
   }
 }
