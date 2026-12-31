@@ -34,6 +34,7 @@ flowchart TD
         Omnichannel["omnichannel (Turborepo Monorepo)"]
         EloOrganico["elo-organico (Turborepo Monorepo)"]
         Tessel["tessel (Turborepo Monorepo)"]
+        Tupijara["tupijara (B2B Client Monorepo)"]
 
         Eco --> Commercial
         Eco --> Internal
@@ -43,6 +44,7 @@ flowchart TD
         Commercial --> Omnichannel
         Commercial --> EloOrganico
         Internal --> Tessel
+        Clients --> Tupijara
     end
 
     Org -->|"Hosts at org/ecosystem/"| Eco
@@ -63,7 +65,7 @@ flowchart TD
 
 ### Multi-Root IDE Workspace
 
-Open [`tupynambalucas-dev-ecosystem.code-workspace`](./tupynambalucas-dev-ecosystem.code-workspace) in VS Code or Antigravity IDE for a portfolio-focused workspace (`ecosystem`, `omnichannel`, `elo-organico`, `tessel`), or open [`../tupynambalucas-dev.code-workspace`](../tupynambalucas-dev.code-workspace) from the parent `org/` directory to mount the entire organization.
+Open [`tupynambalucas-dev-ecosystem.code-workspace`](./tupynambalucas-dev-ecosystem.code-workspace) in VS Code or Antigravity IDE for a focused portfolio workspace (`ecosystem`, `omnichannel`, `elo-organico`, `tessel`, `tupijara`), or open [`../tupynambalucas-dev.code-workspace`](../tupynambalucas-dev.code-workspace) from the parent `org/` directory to work in the unified root workspace (Core roots + on-demand browsing of `ecosystem/` and `user/`).
 
 ---
 
@@ -83,14 +85,13 @@ Open [`tupynambalucas-dev-ecosystem.code-workspace`](./tupynambalucas-dev-ecosys
 ### Prerequisites
 
 - **Git**: `>= 2.40` (configured with Ed25519 SSH commit signing)
-- **Mani CLI**: `>= 0.30`
+- **Mani CLI**: `>= 0.36` (from `alajmo/mani`)
 - **Node.js**: `>= 22.x` & **pnpm**: `>= 10.x`
 
-Install `mani` on Windows via Scoop (or use the pre-configured `tupynambalucas-dev` WSL2 distribution):
+Install `mani` via Go on Windows (or use the pre-installed `0.36.0` binary inside the corporate WSL2 distribution `tupynambalucas-dev`):
 
-```powershell
-scoop bucket add poldi https://github.com/aliesbelik/poldi
-scoop install mani
+```bash
+go install github.com/alajmo/mani@v0.36.0
 ```
 
 ### Workspace Initialization
@@ -119,8 +120,8 @@ mani sync --tags clients
 
 | Command | Target Scope | Description |
 | :--- | :--- | :--- |
-| `mani sync` | All repositories | Clones and synchronizes all portfolio repositories declared in [`mani.yaml`](./mani.yaml). |
-| `mani sync --tags <tag>` | Tagged subset | Synchronizes only repositories matching `commercial`, `internal`, `oss`, or `clients`. |
+| `mani sync` | Missing repos only | Clones newly declared missing portfolio repositories from [`mani.yaml`](./mani.yaml) (does NOT `fetch` or `pull` existing clones). |
+| `mani sync --tags <tag>` | Tagged subset | Clones missing repositories matching `commercial`, `internal`, `oss`, or `clients`. |
 | `mani run status` | All synced repos | Executes `git status -s` in parallel across all portfolio repositories. |
 | `mani run dirty` | Dirty repos only | Displays a formatted table of only repositories containing uncommitted changes. |
 | `mani run overview` | All synced repos | Displays a consolidated audit table with active branch, dirty status, and latest commit. |
