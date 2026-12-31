@@ -22,7 +22,12 @@
     }
   ],
   "settings": {
-    "git.autoRepositoryDetection": true,
+    "git.autoRepositoryDetection": "openEditors",
+    "npm.autoDetect": "off",
+    "typescript.tsc.autoDetect": "off",
+    "typescript.tsserver.useSyntaxServer": "auto",
+    "typescript.tsserver.maxTsServerMemory": 4096,
+    "typescript.tsserver.experimental.enableProjectDiagnostics": false,
     "search.useIgnoreFiles": false,
     "search.useGlobalIgnoreFiles": false,
     "search.useParentIgnoreFiles": false,
@@ -31,7 +36,10 @@
       "**/.pnpm-store": true,
       "**/.git": true,
       "**/dist": true,
-      "**/.turbo": true
+      "**/.turbo": true,
+      "**/.next": true,
+      "**/.wrangler": true,
+      "**/.docusaurus": true
     },
     "files.exclude": {
       "commercial": true,
@@ -44,7 +52,11 @@
       "**/.git/subtree-cache/**": true,
       "**/node_modules/**": true,
       "**/.pnpm-store/**": true,
-      "**/dist/**": true
+      "**/dist/**": true,
+      "**/.turbo/**": true,
+      "**/.next/**": true,
+      "**/.wrangler/**": true,
+      "**/.docusaurus/**": true
     }
   },
   "extensions": {
@@ -55,6 +67,7 @@
       "emanuelebartolesi.taskdeck",
       "esbenp.prettier-vscode",
       "github.vscode-github-actions",
+      "ms-vscode-remote.remote-wsl",
       "redhat.vscode-yaml",
       "shd101wyy.markdown-preview-enhanced",
       "unifiedjs.vscode-mdx"
@@ -65,8 +78,8 @@
     "tasks": [
       {
         "label": "Antigravity CLI (Ecosystem Scope)",
-        "type": "process",
-        "command": "wt.exe",
+        "type": "shell",
+        "command": "agy",
         "windows": {
           "command": "wt.exe",
           "args": [
@@ -78,12 +91,24 @@
             "agy"
           ]
         },
+        "linux": {
+          "command": "agy",
+          "options": {
+            "cwd": "${workspaceFolder:ecosystem (Ecosystem Orchestrator)}"
+          }
+        },
         "problemMatcher": []
       },
       {
-        "label": "Mani: Sync Repositories",
+        "label": "Mani: Sync Missing Repositories",
         "type": "shell",
         "command": "mani sync",
+        "problemMatcher": []
+      },
+      {
+        "label": "Mani: Fetch & Pull All Main",
+        "type": "shell",
+        "command": "mani run fetch && mani run pull",
         "problemMatcher": []
       },
       {
